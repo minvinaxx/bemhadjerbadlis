@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منصة هاجر للرابعة متوسط (BEM) ✨</title>
+<style>
+  :root {
+    --bg: #f9f3ea;
+    --surface: rgba(255, 252, 247, 0.94);
+    --surface-soft: #f2e6d6;
+    --text: #2a1c12;
+    --text-muted: #6e5642;
+    --border: #e0c9ad;
+    --accent: #b45309;
+    --accent-dark: #78350f;
+    --gold: #d97706;
+    --ok: #059669;
+    --ok-bg: #ecfdf5;
+    --bad: #dc2626;
+    --bad-bg: #fef2f2;
+    --shadow: 0 10px 26px rgba(92, 54, 24, 0.12);
+    --radius: 20px;
+  }
+  body.dark {
+    --bg: #17110d;
+    --surface: rgba(34, 25, 19, 0.95);
+    --surface-soft: #2e2118;
+    --text: #f7ede2;
+    --text-muted: #c7b19b;
+    --border: #4a3525;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 14px 10px at 18% 22%, rgba(120, 53, 15, 0.22) 60%, transparent 62%),
+      radial-gradient(ellipse 18px 13px at 18% 22%, transparent 54%, rgba(69, 26, 3, 0.18) 56%, rgba(69, 26, 3, 0.18) 78%, transparent 80%),
+      radial-gradient(ellipse 12px 9px at 68% 35%, rgba(180, 83, 9, 0.18) 58%, transparent 60%),
+      radial-gradient(ellipse 16px 12px at 68% 35%, transparent 52%, rgba(69, 26, 3, 0.16) 54%, rgba(69, 26, 3, 0.16) 76%, transparent 78%),
+      radial-gradient(ellipse 10px 8px at 42% 72%, rgba(120, 53, 15, 0.2) 55%, transparent 58%),
+      radial-gradient(ellipse 15px 11px at 85% 80%, rgba(69, 26, 3, 0.15) 55%, transparent 60%),
+      radial-gradient(ellipse 9px 7px at 10% 85%, rgba(180, 83, 9, 0.17) 55%, transparent 58%);
+    background-size: 220px 220px;
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.65;
+    transition: background-color .25s, color .25s;
+  }
+  body.dark {
+    background-image:
+      radial-gradient(ellipse 14px 10px at 18% 22%, rgba(217, 119, 6, 0.16) 60%, transparent 62%),
+      radial-gradient(ellipse 18px 13px at 18% 22%, transparent 54%, rgba(245, 158, 11, 0.11) 56%, rgba(245, 158, 11, 0.11) 78%, transparent 80%),
+      radial-gradient(ellipse 12px 9px at 68% 35%, rgba(217, 119, 6, 0.12) 58%, transparent 60%),
+      radial-gradient(ellipse 10px 8px at 42% 72%, rgba(245, 158, 11, 0.12) 55%, transparent 58%);
+    background-size: 220px 220px;
+  }
+  button, input, textarea, select { font-family: inherit; }
+
+  header {
+    background: linear-gradient(135deg, #451a03, #78350f 55%, #b45309);
+    color: #fff;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 20px rgba(69, 26, 3, .32);
+    border-bottom: 3px solid #f59e0b;
+  }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-badge {
+    width: 42px; height: 42px; border-radius: 14px;
+    background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 22px;
+    border: 1px solid rgba(255,255,255,.28);
+  }
+  .brand h1 { font-size: 1.08rem; font-weight: 900; }
+  .brand small { display: block; font-size: .78rem; color: #fde68a; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill-btn {
+    background: rgba(255,255,255,.16); color: #fff;
+    border: 1px solid rgba(255,255,255,.28);
+    padding: 7px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; cursor: pointer; transition: .2s;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,.28); }
+  .pill-btn.active { background: #fef3c7; color: #78350f; }
+  .xp-pill {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #451a03; font-weight: 900; font-size: .82rem; padding: 6px 12px; border-radius: 999px;
+  }
+
+  .container { max-width: 1120px; margin: 24px auto 60px; padding: 0 18px; }
+  .hero {
+    background: var(--surface); border: 2px solid var(--border); border-radius: 24px;
+    padding: 24px 26px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    margin-bottom: 22px; backdrop-filter: blur(6px);
+  }
+  .hero h2 { font-size: 1.55rem; color: var(--accent-dark); margin-bottom: 6px; }
+  body.dark .hero h2 { color: #fcd34d; }
+  .hero p { color: var(--text-muted); font-size: .95rem; max-width: 640px; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat-chip {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 16px; padding: 10px 14px; min-width: 112px; text-align: center;
+  }
+  .stat-chip strong { display: block; font-size: 1.2rem; color: var(--accent); }
+  body.dark .stat-chip strong { color: #fbbf24; }
+  .stat-chip span { font-size: .76rem; color: var(--text-muted); }
+
+  .subjects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;
+  }
+  .subject-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 6px solid var(--card-accent, var(--accent));
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    cursor: pointer; transition: transform .18s, box-shadow .18s;
+    display: flex; flex-direction: column; gap: 10px; backdrop-filter: blur(4px);
+  }
+  .subject-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(69, 26, 3, .18); }
+  .subject-head { display: flex; justify-content: space-between; align-items: center; }
+  .subject-icon {
+    width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+    font-size: 22px; color: #fff; background: var(--card-accent, var(--accent));
+  }
+  .coef-tag {
+    font-size: .74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--accent-dark); border: 1px solid var(--border);
+  }
+  body.dark .coef-tag { color: #fcd34d; }
+  .subject-card h3 { font-size: 1.08rem; }
+  .subject-card p { font-size: .86rem; color: var(--text-muted); flex: 1; }
+  .subject-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .8rem; color: var(--text-muted); padding-top: 10px; border-top: 1px dashed var(--border);
+  }
+
+  .hidden { display: none !important; }
+  .subject-banner {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 6px solid var(--accent); border-radius: 22px; padding: 20px 22px;
+    box-shadow: var(--shadow); display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;
+  }
+  .back-btn {
+    background: var(--surface-soft); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 12px; font-weight: 700; cursor: pointer;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab-btn {
+    background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+    padding: 10px 16px; border-radius: 14px; font-weight: 700; font-size: .88rem; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .btn {
+    background: var(--accent); color: #fff; border: none;
+    padding: 9px 16px; border-radius: 12px; font-weight: 700; font-size: .88rem; cursor: pointer;
+  }
+  .btn:hover { opacity: .92; }
+  .btn.secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+  .btn.small { padding: 5px 10px; font-size: .78rem; border-radius: 9px; }
+
+  .q-block {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; margin-bottom: 14px;
+  }
+  .opt-label {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; margin: 7px 0;
+    border: 1px solid var(--border); border-radius: 12px; cursor: pointer;
+  }
+  .opt-label:hover { background: var(--surface-soft); }
+  .opt-label.correct { background: var(--ok-bg); border-color: var(--ok); color: #065f46; font-weight: 700; }
+  .opt-label.wrong { background: var(--bad-bg); border-color: var(--bad); color: #991b1b; }
+  body.dark .opt-label.correct { background: #064e3b; color: #d1fae5; }
+  body.dark .opt-label.wrong { background: #7f1d1d; color: #fee2e2; }
+  .tr-box {
+    background: var(--surface-soft); border-right: 3px solid var(--accent);
+    padding: 8px 12px; border-radius: 10px; font-size: .88rem; color: var(--text-muted); margin: 8px 0;
+  }
+  .explain-box {
+    margin-top: 10px; padding: 10px 14px; border-radius: 12px;
+    background: var(--surface-soft); border: 1px dashed var(--accent); font-size: .88rem;
+  }
+  .score-banner {
+    background: linear-gradient(135deg, #451a03, var(--accent));
+    color: #fff; border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 18px;
+  }
+  .score-banner .big-score { font-size: 2.2rem; font-weight: 900; }
+
+  textarea, .text-input {
+    width: 100%; padding: 11px 12px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: .92rem; margin: 8px 0;
+  }
+  textarea { min-height: 105px; resize: vertical; }
+  .solution-box {
+    background: var(--ok-bg); border: 1px solid var(--ok); color: #064e3b;
+    padding: 15px; border-radius: 14px; margin-top: 12px;
+  }
+  body.dark .solution-box { background: #052e23; color: #d1fae5; }
+
+  /* Flashcards */
+  .fc-stage { max-width: 560px; margin: 14px auto; text-align: center; }
+  .fc-big { perspective: 1200px; height: 220px; cursor: pointer; margin: 12px 0 16px; }
+  .fc-big-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform .55s; transform-style: preserve-3d;
+  }
+  .fc-big.flipped .fc-big-inner { transform: rotateY(180deg); }
+  .fc-big-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 24px; padding: 24px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow);
+  }
+  .fc-big-front {
+    background: linear-gradient(135deg, #451a03, #b45309); color: #fff; border: 2px solid #f59e0b;
+  }
+  .fc-big-back {
+    background: var(--surface); color: var(--text); border: 3px solid var(--accent);
+    transform: rotateY(180deg); font-size: 1.05rem; font-weight: 700;
+  }
+  .fc-nav { display: flex; gap: 10px; justify-content: center; }
+
+  .gloss-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .gloss-table th, .gloss-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+  .gloss-table th { background: var(--surface-soft); color: var(--accent-dark); }
+  body.dark .gloss-table th { color: #fcd34d; }
+
+  /* Music Panel */
+  .music-panel {
+    position: fixed; bottom: 18px; left: 18px; z-index: 60;
+    background: var(--surface); border: 2px solid var(--accent); border-radius: 20px;
+    padding: 14px; width: 320px; max-width: calc(100vw - 36px); box-shadow: var(--shadow);
+  }
+  .music-panel iframe { width: 100%; height: 170px; border-radius: 12px; border: none; margin-top: 8px; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(23, 17, 13, .65);
+    display: grid; place-items: center; z-index: 70; padding: 16px;
+  }
+  .modal {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 22px; padding: 24px; max-width: 520px; width: 100%; box-shadow: var(--shadow);
+  }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .calc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .88rem; }
+  .calc-row input { width: 70px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); text-align: center; }
+
+  footer { text-align: center; color: var(--text-muted); font-size: .84rem; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-badge">🐆</div>
+      <div>
+        <h1>مرحبًا بكِ هاجر ✨</h1>
+        <small>منصة الرابعة متوسط التفاعلية (BEM)</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" id="btn-tr" onclick="toggleTranslation()">ترجمة FR/EN: مفعّلة</button>
+      <button class="pill-btn" onclick="openCalcModal()">🧮 حاسبة معدل BEM</button>
+      <button class="pill-btn" id="btn-music-panel" onclick="toggleMusicPanel()">🎵 مشغل الأغاني</button>
+      <button class="pill-btn" id="btn-dark" onclick="toggleDark()">🌙 ليلي</button>
+      <span class="xp-pill" id="xp-badge">✨ 0 XP</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section id="view-home">
+    <div class="hero">
+      <div>
+        <h2>مرحبًا بكِ هاجر ✨ جاهزة للـ BEM؟</h2>
+        <p>كل مواد السنة الرابعة متوسط (9 مواد كاملة) بالملخصات، اختبارات QCM بتصحيح فوري من /20، وضعيات إدماجية، بطاقات مراجعة 3D، ومشغل أغاني يوتيوب عشوائي (Shuffle).</p>
+        <div style="margin-top:10px;display:inline-block;background:var(--surface-soft);border:1px solid var(--border);padding:5px 14px;border-radius:999px;font-size:.86rem;font-weight:800;color:var(--accent-dark);">هدية من : عائشة بضليس 🖤</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip"><strong>9</strong><span>مواد أساسية</span></div>
+        <div class="stat-chip"><strong id="st-best">--/20</strong><span>أعلى علامة</span></div>
+        <div class="stat-chip"><strong id="st-cases">0</strong><span>وضعيات محلولة</span></div>
+      </div>
+    </div>
+    <div class="subjects-grid" id="subjects-grid"></div>
+  </section>
+
+  <section id="view-subject" class="hidden">
+    <div class="subject-banner">
+      <div>
+        <h2 id="sub-title"></h2>
+        <p id="sub-desc" style="color:var(--text-muted);font-size:.9rem;"></p>
+      </div>
+      <button class="back-btn" onclick="goHome()">↩ العودة للمواد</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="summary" onclick="switchTab('summary')">📚 الملخص الشامل</button>
+      <button class="tab-btn" data-tab="qcm" onclick="switchTab('qcm')">📝 اختبار QCM (/20)</button>
+      <button class="tab-btn" data-tab="cases" onclick="switchTab('cases')">🧩 وضعيات إدماجية</button>
+      <button class="tab-btn" data-tab="essays" onclick="switchTab('essays')">✍️ أسئلة مقالية</button>
+      <button class="tab-btn" data-tab="cards" onclick="switchTab('cards')">🃏 بطاقات المراجعة</button>
+    </div>
+
+    <div id="tab-content-summary"></div>
+    <div id="tab-content-qcm" class="hidden"></div>
+    <div id="tab-content-cases" class="hidden"></div>
+    <div id="tab-content-essays" class="hidden"></div>
+    <div id="tab-content-cards" class="hidden"></div>
+  </section>
+
+  <footer>
+    منصة المراجعة التفاعلية للرابعة متوسط (BEM) • هدية من : عائشة بضليس 🖤
+  </footer>
+</div>
+
+<!-- MUSIC / YOUTUBE SHUFFLE PANEL -->
+<div class="music-panel hidden" id="music-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <strong>🎵 مشغل الأغاني والتركيز</strong>
+    <button class="btn small secondary" onclick="toggleMusicPanel()">✕</button>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+    <button class="btn small" id="btn-lofi" onclick="toggleLofi()">🎧 موسيقى هادئة (Lo-Fi)</button>
+    <button class="btn small secondary" onclick="shuffleYoutube()">🔀 Shuffle أغنية</button>
+  </div>
+  <input class="text-input" id="yt-input" placeholder="ألصق رابط فيديو يوتيوب أو Playlist..." style="margin:4px 0;" />
+  <button class="btn small" style="width:100%;" onclick="addYoutubeLink()">➕ إضافة وتشغيل في القائمة</button>
+  <div id="yt-player-wrap"></div>
+</div>
+
+<!-- BEM AVERAGE CALCULATOR MODAL -->
+<div class="modal-backdrop hidden" id="calc-modal">
+  <div class="modal">
+    <h3 style="color:var(--accent);margin-bottom:6px;">🧮 حاسبة معدل شهادة التعليم المتوسط (BEM)</h3>
+    <p style="font-size:.84rem;color:var(--text-muted);">أدخلي علامتك من 20 في كل مادة لحساب المعدل بالمعاملات الرسمية.</p>
+    <div class="calc-grid" id="calc-grid"></div>
+    <div id="calc-result" style="text-align:center;font-weight:900;font-size:1.3rem;color:var(--accent);margin:10px 0;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn secondary" onclick="closeCalcModal()">إغلاق</button>
+      <button class="btn" onclick="calculateBem()">احسب المعدل ✨</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let showTranslation = true;
+let currentSubject = null;
+let currentTab = 'summary';
+let caseIdx = 0, essayIdx = 0, fcIdx = 0;
+let stats = JSON.parse(localStorage.getItem('bem_stats') || '{"best":{},"casesSolved":0}');
+let xp = parseInt(localStorage.getItem('bem_xp') || '0', 10);
+
+const SUBJECTS = [
+  {
+    id: 'math', icon: '📐', accent: '#b45309', coef: 4, lang: 'ar',
+    title: 'الرياضيات',
+    desc: 'الأعداد الطبيعية والناطقة، الجذور، الحساب الحرفي، طاليس، فيثاغورس، النسب المثلثية، والدوال.',
+    summary: [
+      { k: 'PGCD (القاسم المشترك الأكبر)', v: 'يُحسب بخوارزمية إقليدس (القسمات المتتابعة) أو الطرح المتتالي. الكسر يكون غير قابل للاختزال عندما نقسم البسط والمقام على PGCD.' },
+      { k: 'الجذور التربيعية', v: '√(a×b) = √a × √b  |  √(a/b) = √a / √b  |  (√a)² = a (مع a ≥ 0).' },
+      { k: 'المتطابقات الشهيرة', v: '(a+b)² = a² + 2ab + b²  |  (a-b)² = a² - 2ab + b²  |  (a-b)(a+b) = a² - b².' },
+      { k: 'خاصية طاليس (Thalès)', v: 'إذا كان (MN) // (BC) في المثلث ABC فإن: AM/AB = AN/AC = MN/BC.' },
+      { k: 'النسب المثلثية', v: 'cos = المجاور/الوتر  |  sin = المقابل/الوتر  |  tan = المقابل/المجاور.' },
+      { k: 'الدالة الخطية والتآلفية', v: 'الخطية: f(x) = ax (تمر بالمبدأ). التآلفية: g(x) = ax + b.' }
+    ],
+    qcm: [
+      { q: 'ما هو ناتج √36 + √64 ؟', opts: ['10', '14', '100', '48'], a: 1, exp: '√36 = 6 و √64 = 8، إذن 6 + 8 = 14.' },
+      { q: 'إذا كان PGCD(a, b) = 1 نقول إن العددين a و b:', opts: ['زوجيان', 'أوليان فيما بينهما', 'متساويان', 'متعاكسان'], a: 1, exp: 'كل عددين قاسمهما المشترك الأكبر 1 هما أوليان فيما بينهما.' },
+      { q: 'نشر العبارة (x + 3)² هو:', opts: ['x² + 9', 'x² + 6x + 9', 'x² + 3x + 9', 'x² - 6x + 9'], a: 1, exp: 'حسب المتطابقة الشهيرة الأولى: a² + 2ab + b².' },
+      { q: 'في مثلث قائم، ظل الزاوية (tan) يساوي:', opts: ['المجاور ÷ الوتر', 'المقابل ÷ الوتر', 'المقابل ÷ المجاور', 'الوتر ÷ المقابل'], a: 2, exp: 'tan = طول الضلع المقابل ÷ طول الضلع المجاور.' }
+    ],
+    cases: [
+      { title: 'وضعية 1: تبسيط كسر باستعمال PGCD', text: 'احسب PGCD(120, 90) ثم اكتب الكسر 90/120 على شكل كسر غير قابل للاختزال.', sol: '120 = 90×1 + 30\n90 = 30×3 + 0\nإذن PGCD(120, 90) = 30.\nالكسر المختزل: (90÷30)/(120÷30) = 3/4.' }
+    ],
+    essays: [
+      { q: 'ما الفرق بين خاصية طاليس وخاصية طاليس العكسية؟', sol: 'خاصية طاليس تُستعمل لحساب الأطوال انطلاقاً من التوازي. أما العكسية فتُستعمل لإثبات التوازي انطلاقاً من تساوي النسب.' }
+    ],
+    cards: [
+      { f: 'PGCD', b: 'القاسم المشترك الأكبر لعددين طبيعيين (يُحسب بإقليدس).' },
+      { f: 'فيثاغورس', b: 'مربع الوتر = مجموع مربعي الضلعين القائمين.' },
+      { f: 'الدالة الخطية', b: 'شكلها f(x) = ax وبيانها مستقيم يمر بالمبدأ.' }
+    ]
+  },
+  {
+    id: 'arabic', icon: '📖', accent: '#9a3412', coef: 5, lang: 'ar',
+    title: 'اللغة العربية',
+    desc: 'البدل، عطف النسق، التوكيد، الممنوع من الصرف، الجمل التي لها محل من الإعراب، والصور البيانية.',
+    summary: [
+      { k: 'البدل', v: 'أنواعه: بدل مطابق (كل من كل)، بدل بعض من كل، وبدل اشتمال.' },
+      { k: 'الممنوع من الصرف', v: 'يُجر بالفتحة نيابة عن الكسرة (ما لم يُعرّف بـ أل أو يُضف). مثل: مساجدَ، فاطمةَ.' },
+      { k: 'الاستعارة', v: 'استعارة مكنية: حُذف المشبه به وبقيت صفة من صفاته. تصريحية: حُذف المشبه وصُرّح بالمشبه به.' },
+      { k: 'الجملة الواقعة مفعولاً به', v: 'تأتي غالباً بعد فعل القول (قالَ، أجابَ...) أو بعد أفعال الظن واليقين.' }
+    ],
+    qcm: [
+      { q: 'نوع البدل في قوله: «أعجبني الكتابُ فكرتُه» هو:', opts: ['بدل مطابق', 'بدل بعض من كل', 'بدل اشتمال', 'توكيد'], a: 2, exp: 'الفكرة أمر معنوي يشتمل عليه الكتاب.' },
+      { q: 'علامة جر الممنوع من الصرف المجرد من (أل) والإضافة هي:', opts: ['الكسرة', 'الفتحة نيابة عن الكسرة', 'الضمة', 'السكون'], a: 1, exp: 'يُجر بالفتحة نيابة عن الكسرة.' },
+      { q: 'في قولنا «ابتسمت الشمسُ»، الصورة البيانية هي:', opts: ['تشبيه بليغ', 'استعارة مكنية', 'كناية', 'جناس'], a: 1, exp: 'شبّه الشمس بإنسان فحذف المشبه به وترك لازمته (ابتسمت).' }
+    ],
+    cases: [
+      { title: 'إعراب جملة', text: 'بيّن المحل الإعرابي للجملة بين قوسين: قال الأستاذُ: (العلمُ نورٌ).', sol: 'جملة اسمية في محل نصب مفعول به (جملة مقول القول).' }
+    ],
+    essays: [
+      { q: 'ما الفرق بين التشبيه البليغ والاستعارة المكنية؟', sol: 'التشبيه البليغ يُذكر فيه الطرفان (المشبه والمشبه به)، أما الاستعارة المكنية فيُحذف فيها المشبه به وتبقى لازمة من لوازمه.' }
+    ],
+    cards: [
+      { f: 'بدل الكل من الكل', b: 'مثل: جاء الأستاذُ عمرُ (عمر = الأستاذ).' },
+      { f: 'عطف البيان', b: 'اسم جامد تابع يوضح متبوعه (يعرب كالبدل المطابق).' },
+      { f: 'الكناية', b: 'لفظ أُريد به لازم معناه مع جواز إرادة المعنى الحقيقي.' }
+    ]
+  },
+  {
+    id: 'french', icon: '🇫🇷', accent: '#0284c7', coef: 3, lang: 'fr',
+    title: 'اللغة الفرنسية (Français)',
+    desc: 'Texte argumentatif, rapports logiques (cause/conséquence/but), voix passive et conjugaison.',
+    summary: [
+      { k: 'Le texte argumentatif', v: 'Contient une thèse (avis), des arguments et des exemples reliés par des connecteurs.', vAr: 'النص الحجاجي: يحتوي على فكرة رئيسية (Thèse)، حجج، وأمثلة.' },
+      { k: 'La cause vs conséquence', v: 'Cause : parce que, car, puisque. Conséquence : donc, alors, si bien que.', vAr: 'السبب (parce que/car) مقابل النتيجة (donc/alors).' },
+      { k: 'Le but', v: 'Pour + infinitif, afin que + subjonctif.', vAr: 'الهدف: pour + فعل غير مصرف، afin que + صيغة subjonctif.' }
+    ],
+    qcm: [
+      { q: 'Quel connecteur exprime la cause ?', qTr: 'أي أداة ربط تعبر عن السبب؟', opts: ['Donc', 'Parce que', 'Afin de', 'Mais'], optsTr: ['إذن', 'لأن', 'من أجل', 'لكن'], a: 1, exp: 'Parce que / car / puisque expriment la cause.' },
+      { q: 'Dans le texte argumentatif, l’opinion défendue par l’auteur est :', qTr: 'رأي الكاتب في النص الحجاجي يُسمى:', opts: ['La thèse', 'La fable', 'Le conte', 'La recette'], optsTr: ['الأطروحة/الفكرة (Thèse)', 'الخرافة', 'الحكاية', 'الوصفة'], a: 0, exp: 'La thèse est le point de vue de l’auteur.' }
+    ],
+    cases: [
+      { title: 'Cas : Voix passive', text: 'Transformez à la voix passive : « Les élèves préparent le projet. »', textAr: 'حوّلي الجملة إلى المبني للمجهول.', sol: '« Le projet est préparé par les élèves. »\nالترجمة: تم تحضير المشروع من طرف التلاميذ.' }
+    ],
+    essays: [
+      { q: 'Citez 3 connecteurs d’énumération.', qAr: 'اذكري 3 أدوات ربط للترتيب والتعداد.', sol: 'D’abord, ensuite, enfin (أولاً، ثم، أخيراً).' }
+    ],
+    cards: [
+      { f: 'La thèse', b: 'L’opinion / point de vue de l’auteur.', bs: 'رأي الكاتب في النص الحجاجي.' },
+      { f: 'La conséquence', b: 'Donc, par conséquent, alors.', bs: 'النتيجة.' }
+    ]
+  },
+  {
+    id: 'english', icon: '🇬🇧', accent: '#7c3aed', coef: 2, lang: 'en',
+    title: 'اللغة الإنجليزية (English)',
+    desc: 'Comparatives/Superlatives, Passive Voice, Conditional Type 1, Past Simple/Continuous.',
+    summary: [
+      { k: 'Passive Voice (Past)', v: 'Object + was/were + Past Participle (+ by + Subject).', vAr: 'المبني للمجهول في الماضي: المفعول به + was/were + التصريف الثالث.' },
+      { k: 'Conditional Type 1', v: 'If + Present Simple, ... will + base verb.', vAr: 'الشرط النوع الأول: إذا + مضارع بسيط ← will + الفعل.' },
+      { k: 'Comparative of superiority', v: 'Short adj + -er + than  |  more + long adj + than.', vAr: 'المقارنة: صفة قصيرة + er + than أو more + صفة طويلة + than.' }
+    ],
+    qcm: [
+      { q: 'If I study hard, I ___ pass the BEM exam.', qTr: 'إذا درست بجد، سأنجح في شهادة التعليم المتوسط.', opts: ['will', 'would', 'did', 'was'], optsTr: ['سوف (will)', 'كنت سأفعل', 'فعلت', 'كنت'], a: 0, exp: 'Conditional Type 1: If + present simple, will + verb.' },
+      { q: 'Algiers is ___ than my hometown.', qTr: 'الجزائر العاصمة أكبر من مدينتي.', opts: ['big', 'bigger', 'biggest', 'more big'], optsTr: ['كبير', 'أكبر', 'الأكبر', 'خطأ لغوي'], a: 1, exp: 'Short adjective comparative: big → bigger.' }
+    ],
+    cases: [
+      { title: 'Transform to Passive', text: 'Rewrite: « Picasso painted Guernica in 1937. »', textAr: 'أعيدي صياغة الجملة للمبني للمجهول.', sol: '« Guernica was painted by Picasso in 1937. »\nالترجمة: رُسمت غيرنيكا من طرف بيكاسو سنة 1937.' }
+    ],
+    essays: [
+      { q: 'Give the Past Simple of: go, write, see.', qAr: 'أعطي الماضي البسيط للأفعال: go, write, see.', sol: 'went, wrote, saw.' }
+    ],
+    cards: [
+      { f: 'Comparative', b: 'tall → taller than / beautiful → more beautiful than.', bs: 'مقارنة بين اثنين.' },
+      { f: 'Superlative', b: 'tall → the tallest / interesting → the most interesting.', bs: 'تفضيل واحد على مجموعة.' }
+    ]
+  },
+  {
+    id: 'science', icon: '🧬', accent: '#059669', coef: 2, lang: 'ar',
+    title: 'علوم الطبيعة والحياة',
+    desc: 'التغذية عند الإنسان، التنسيق الوظيفي في العضوية، المناعة، وانتقال الصفات الوراثية.',
+    summary: [
+      { k: 'الهضم الكيميائي', v: 'الأميلاز اللعابي يفكك النشاء إلى مالتوز. البروتياز يفكك البروتينات. الليباز يفكك الدسم إلى أحماض دسمة وغليسرول.' },
+      { k: 'الزغابة المعوية', v: 'مقر الامتصاص المعوي بفضل جدارها الرقيق وكثرة شعيراتها الدموية واللمفاوية.' },
+      { k: 'الرسالة العصبية', v: 'تكون ذات طبيعة كهربائية على طول الليف العصبي، وكيميائية على مستوى المشبك.' },
+      { k: 'الخط الدفاعي الأول والثاني', v: 'الأول: الجلد والمخاطيات والإفرازات. الثاني: التفاعل الالتهابي (البلعمة).' }
+    ],
+    qcm: [
+      { q: 'الإنزيم المسؤول عن تفكيك النشاء في الفم هو:', opts: ['الليباز', 'الأميلاز اللعابي', 'البروتياز', 'المالتاز'], a: 1, exp: 'الأميلاز اللعابي يحوّل النشاء إلى مالتوز (سكر الشعير).' },
+      { q: 'مقر الامتصاص المعوي للمغذيات هو:', opts: ['المعدة', 'المريء', 'الزغابة المعوية', 'الأمعاء الغليظة'], a: 2, exp: 'الزغابة المعوية في المعي الدقيق هي سطح التبادل والامتصاص.' }
+    ],
+    cases: [
+      { title: 'وضعية: التفاعل الالتهابي', text: 'وخزت شوكة إصبع هاجر فظهر احمرار، انتفاخ، وحرارة موضعية. ما نوع هذه الاستجابة؟', sol: 'هي استجابة مناعية لا نوعية (الخط الدفاعي الثاني — التفاعل الالتهابي) تتدخل فيها الكريات الدموية البيضاء (البلعميات).' }
+    ],
+    essays: [
+      { q: 'ما الفرق بين الطريق الدموي والطريق اللمفاوي في الامتصاص؟', sol: 'الطريق الدموي ينقل الغلوكوز والأحماض الأمينية والماء والأملاح. أما الطريق اللمفاوي فينقل الأحماض الدسمة والغليسرول والماء والأملاح.' }
+    ],
+    cards: [
+      { f: 'الأميلاز', b: 'إنزيم يفكك النشاء إلى مالتوز.' },
+      { f: 'البلعمة', b: 'استجابة مناعية لا نوعية لهضم الميكروبات.' }
+    ]
+  },
+  {
+    id: 'physics', icon: '⚡', accent: '#0d9488', coef: 2, lang: 'ar',
+    title: 'العلوم الفيزيائية والتكنولوجيا',
+    desc: 'الظواهر الكهربائية (التوتر المتناوب والأمن الكهربائي)، المادة وتحولاتها، الميكانيك والضوء.',
+    summary: [
+      { k: 'التوتر المتناوب', v: 'التوتر الأعظمي Umax = Sv × n. التوتر المنتج Ueff = Umax / √2.' },
+      { k: 'التواتر والدور', v: 'الدور T = Sh × n (بالثانية). التواتر f = 1 / T (بالهرتز Hz).' },
+      { k: 'الشوارد', v: 'الذرة تفقد إلكترونات ← شاردة موجبة. تكتسب إلكترونات ← شاردة سالبة.' },
+      { k: 'ثقل الجسم', v: 'P = m × g (بالنيوتن N)، حيث m الكتلة بـ kg و g الجاذبية.' }
+    ],
+    qcm: [
+      { q: 'وحدة قياس التواتر (f) هي:', opts: ['الفولط (V)', 'الهرتز (Hz)', 'النيوتن (N)', 'الأوم (Ω)'], a: 1, exp: 'التواتر يُقاس بوحدة الهرتز (Hz).' },
+      { q: 'العلاقة بين التوتر الأعظمي Umax والتوتر المنتج Ueff هي:', opts: ['Ueff = Umax × √2', 'Ueff = Umax / √2', 'Ueff = Umax + 2', 'Ueff = Umax²'], a: 1, exp: 'Ueff = Umax ÷ 1.41 (√2).' }
+    ],
+    cases: [
+      { title: 'وضعية: حساب الثقل', text: 'جسم كتلته m = 5 kg في مكان فيه g = 10 N/kg. احسب ثقله P.', sol: 'P = m × g = 5 × 10 = 50 N.' }
+    ],
+    essays: [
+      { q: 'لماذا نضع القاطعة في سلك الطور (Phase)؟', sol: 'لحماية الإنسان من الصدمة الكهربائية عند استبدال المصباح أو لمس الدارة بعد فتح القاطعة.' }
+    ],
+    cards: [
+      { f: 'القانون P = m × g', b: 'حساب ثقل الجسم بالنيوتن (N).' },
+      { f: 'الأمن الكهربائي', b: 'القاطعة والمنصهرة في سلك الطور، والتوصيل الأرضي للأجهزة ذات الهيكل المعدني.' }
+    ]
+  },
+  {
+    id: 'hg', icon: '🌍', accent: '#ca8a04', coef: 3, lang: 'ar',
+    title: 'التاريخ والجغرافيا',
+    desc: 'الاحتلال الفرنسي، المقاومات الشعبية، الحركة الوطنية، ثورة التحرير 1954، والموقع والسكان.',
+    summary: [
+      { k: 'اندلاع الثورة التحريرية', v: '1 نوفمبر 1954 بقيادة جبهة التحرير الوطني (FLN) وجيش التحرير الوطني (ALN).' },
+      { k: 'هجومات الشمال القسنطيني', v: '20 أوت 1955 بقيادة زيغود يوسف لفك الحصار عن الأوراس.' },
+      { k: 'مؤتمر الصومام', v: '20 أوت 1956 لتنظيم الثورة سياسياً وعسكرياً وتأسيس مجلس الثورة.' },
+      { k: 'عيد الاستقلال', v: '5 جويلية 1962 بعد مفاوضات إيفيان ووقف إطلاق النار (19 مارس 1962).' }
+    ],
+    qcm: [
+      { q: 'تاريخ انعقاد مؤتمر الصومام هو:', opts: ['1 نوفمبر 1954', '20 أوت 1955', '20 أوت 1956', '5 جويلية 1962'], a: 2, exp: 'انعقد مؤتمر الصومام في 20 أوت 1956 بالمنطقة الثالثة.' },
+      { q: 'تقع الجزائر في:', opts: ['شمال قارة إفريقيا', 'جنوب إفريقيا', 'شرق آسيا', 'غرب أوروبا'], a: 0, exp: 'الجزائر في الشمال الغربي/الوسطي لقارة إفريقيا.' }
+    ],
+    cases: [
+      { title: 'وضعية: أهمية هجومات 20 أوت 1955', text: 'اذكر سببين رئيسيين لقيام زيغود يوسف بهجومات الشمال القسنطيني.', sol: '1) فك الحصار العسكري على منطقة الأوراس.\n2) تدويل القضية الجزائرية وإدخالها للأمم المتحدة.' }
+    ],
+    essays: [
+      { q: 'ما الفرق بين الموارد المتجددة وغير المتجددة؟', sol: 'المتجددة لا تنفد مثل الطاقة الشمسية والرياح. غير المتجددة قابلة للنفاد مثل البترول والغاز الطبيعي.' }
+    ],
+    cards: [
+      { f: '19 مارس 1962', b: 'عيد النصر — وقف إطلاق النار.' },
+      { f: '5 جويلية 1962', b: 'الاستقلال الرسمي للجزائر.' }
+    ]
+  },
+  {
+    id: 'islamic', icon: '🕌', accent: '#15803d', coef: 2, lang: 'ar',
+    title: 'التربية الإسلامية',
+    desc: 'سورة النبأ، العقيدة، الإيمان باليوم الآخر، الزكاة، الحج، صلة الرحم، والسيرة النبوية.',
+    summary: [
+      { k: 'الإيمان باليوم الآخر', v: 'التصديق الجازم بكل ما يقع بعد الموت من حساب، جزاء، جنة، ونار.' },
+      { k: 'مقاصد الحج', v: 'تحقيق التقوى، المساواة بين المسلمين، الوحدة الإسلامية، والتكافل.' },
+      { k: 'أثر العقيدة في السلوك', v: 'الاستقامة، الصبر، الأمانة، وحسن الخلق.' }
+    ],
+    qcm: [
+      { q: 'ما هو حكم صلة الرحم في الإسلام؟', opts: ['مستحبة فقط', 'واجبة وقطعها من الكبائر', 'مباحة', 'مكروهة'], a: 1, exp: 'صلة الرحم واجبة شرعاً ولها أجر عظيم في الدنيا والآخرة.' },
+      { q: 'الوقوف بعرفة يُعد في الحج:', opts: ['سنة', 'مستحباً', 'ركناً أعظم لا يصح الحج إلا به', 'مكروهاً'], a: 2, exp: 'قال ﷺ: «الحج عرفة».' }
+    ],
+    cases: [
+      { title: 'وضعية: قيمة العفو', text: 'أساء إليك زميلك ثم اعتذر. كيف تتصرف وفق ما درست في التربية الإسلامية؟', sol: 'العفو عند المقدرة والصفح الجميل امتثالاً لأخلاق الرسول ﷺ في فتح مكة.' }
+    ],
+    essays: [
+      { q: 'اذكر 3 من أركان الحج الأساسية.', sol: 'الإحرام، الوقوف بعرفة، طواف الإفاضة، السعي بين الصفا والمروة.' }
+    ],
+    cards: [
+      { f: 'الإحسان', b: 'أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك.' },
+      { f: 'عقوق الوالدين', b: 'من أكبر الكبائر ويجب الإحسان إليهما وطاعتهما بالمعروف.' }
+    ]
+  },
+  {
+    id: 'civic', icon: '⚖️', accent: '#475569', coef: 1, lang: 'ar',
+    title: 'التربية المدنية',
+    desc: 'الصلح والوساطة، السلطة القضائية ومؤسساتها، حقوق الإنسان، والدستور الجزائري.',
+    summary: [
+      { k: 'الصلح والوساطة', v: 'آليتان وديتان لحل النزاعات دون اللجوء للقضاء أو لتخفيف العبء عنه.' },
+      { k: 'الهرم القضائي الجزائري', v: 'المحكمة الابتدائية (الدرجة الأولى) ← المجلس القضائي (الدرجة الثانية) ← المحكمة العليا.' },
+      { k: 'الدستور', v: 'أسمى قانون في الدولة ينظم السلطات ويضمن حقوق وحريات المواطنين.' }
+    ],
+    qcm: [
+      { q: 'الجهة القضائية التي تمثل الدرجة الثانية في التقاضي هي:', opts: ['المحكمة الابتدائية', 'المجلس القضائي', 'المجلس الشعبي البلدي', 'مكتب البريد'], a: 1, exp: 'المجلس القضائي ينظر في الاستئناف كدرجة ثانية.' },
+      { q: 'يُعد حل النزاع ودياً خارج المحكمة بمساعدة طرف محايد:', opts: ['الوساطة والصلح', 'الحجز', 'السجن', 'العقوبة'], a: 0, exp: 'الصلح والوساطة طريقتان سلميتان لفض النزاعات.' }
+    ],
+    cases: [
+      { title: 'وضعية: خلاف بين جارين', text: 'نشب خلاف بسيط بين جارين، بماذا تنصحهما قبل رفع دعوى؟', sol: 'بالصلح والوساطة القضائية لحل الخلاف ودياً والحفاظ على روابط الجيرة.' }
+    ],
+    essays: [
+      { q: 'اذكر مبدأين من مبادئ القضاء الجزائري.', sol: 'استقلالية القضاء، المساواة أمام القضاء، علانية الجلسات، والتقاضي على درجتين.' }
+    ],
+    cards: [
+      { f: 'المحكمة العليا', b: 'أعلى هيئة في القضاء العادي؛ تراقب تطبيق القانون.' },
+      { f: 'حقوق الطفل', b: 'الحق في التعليم، الصحة، الهوية، والحماية من العنف.' }
+    ]
+  }
+];
+
+// ================= RENDER & NAVIGATION =================
+function renderHome() {
+  document.getElementById('xp-badge').textContent = `✨ ${xp} XP`;
+  const vals = Object.values(stats.best || {});
+  document.getElementById('st-best').textContent = vals.length ? `${Math.max(...vals)}/20` : '--/20';
+  document.getElementById('st-cases').textContent = stats.casesSolved || 0;
+  document.getElementById('subjects-grid').innerHTML = SUBJECTS.map(s => `
+    <div class="subject-card" style="--card-accent:${s.accent}" onclick="openSubject('${s.id}')">
+      <div class="subject-head">
+        <div class="subject-icon">${s.icon}</div>
+        <span class="coef-tag">المعامل: ${s.coef}</span>
+      </div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      <div class="subject-meta">
+        <span>ملخص + ${s.qcm.length} QCM + وضعيات</span>
+        <strong style="color:${s.accent}">${stats.best[s.id] !== undefined ? stats.best[s.id]+'/20' : 'ابدئي ←'}</strong>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openSubject(id) {
+  currentSubject = SUBJECTS.find(s => s.id === id);
+  document.documentElement.style.setProperty('--accent', currentSubject.accent);
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-subject').classList.remove('hidden');
+  document.getElementById('sub-title').textContent = `${currentSubject.icon} ${currentSubject.title} (المعامل ${currentSubject.coef})`;
+  document.getElementById('sub-desc').textContent = currentSubject.desc;
+  caseIdx = 0; essayIdx = 0; fcIdx = 0;
+  switchTab('summary');
+}
+
+function goHome() {
+  document.getElementById('view-subject').classList.add('hidden');
+  document.getElementById('view-home').classList.remove('hidden');
+  document.documentElement.style.setProperty('--accent', '#b45309');
+  renderHome();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['summary','qcm','cases','essays','cards'].forEach(t => {
+    document.getElementById('tab-content-' + t).classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'summary') renderSummary();
+  if (tab === 'qcm') renderQcm();
+  if (tab === 'cases') renderCase();
+  if (tab === 'essays') renderEssay();
+  if (tab === 'cards') renderCard();
+}
+
+function renderSummary() {
+  const isForeign = currentSubject.lang !== 'ar';
+  document.getElementById('tab-content-summary').innerHTML = `
+    <div class="card">
+      <h3 style="color:var(--accent);margin-bottom:12px;">📚 الملخص المركّز — ${currentSubject.title}</h3>
+      <table class="gloss-table">
+        <thead><tr><th>المفهوم / الدرس</th><th>الشرح والقاعدة</th></tr></thead>
+        <tbody>
+          ${currentSubject.summary.map(r => `
+            <tr>
+              <td><strong>${r.k}</strong></td>
+              <td dir="${isForeign ? 'ltr' : 'rtl'}">
+                <div>${r.v}</div>
+                ${(isForeign && showTranslation && r.vAr) ? `<div style="color:var(--text-muted);font-size:.84rem;margin-top:4px;" dir="rtl">🇸🇦 ${r.vAr}</div>` : ''}
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderQcm() {
+  const isForeign = currentSubject.lang !== 'ar';
+  document.getElementById('tab-content-qcm').innerHTML = `
+    <div class="card">
+      <div id="qcm-result"></div>
+      <form onsubmit="event.preventDefault(); gradeQcm();">
+        ${currentSubject.qcm.map((q, qi) => `
+          <div class="q-block" dir="${isForeign ? 'ltr' : 'rtl'}">
+            <div style="font-weight:800;margin-bottom:6px;">${qi + 1}. ${q.q}</div>
+            ${(isForeign && showTranslation && q.qTr) ? `<div class="tr-box" dir="rtl">🇸🇦 ${q.qTr}</div>` : ''}
+            ${q.opts.map((opt, oi) => `
+              <label class="opt-label" id="opt-${qi}-${oi}">
+                <input type="radio" name="q${qi}" value="${oi}" />
+                <span>${opt}${(isForeign && showTranslation && q.optsTr && q.optsTr[oi]) ? `<br/><small style="color:var(--text-muted);" dir="rtl">← ${q.optsTr[oi]}</small>` : ''}</span>
+              </label>
+            `).join('')}
+            <div class="explain-box hidden" id="exp-${qi}" dir="rtl"></div>
+          </div>
+        `).join('')}
+        <button class="btn" type="submit" style="width:100%;padding:12px;">✅ تصحيح الاختبار وحساب العلامة من /20</button>
+      </form>
+    </div>
+  `;
+}
+
+function gradeQcm() {
+  let correct = 0;
+  currentSubject.qcm.forEach((q, qi) => {
+    const ch = document.querySelector(`input[name="q${qi}"]:checked`);
+    const v = ch ? parseInt(ch.value, 10) : -1;
+    q.opts.forEach((_, oi) => {
+      const l = document.getElementById(`opt-${qi}-${oi}`);
+      l.classList.remove('correct','wrong');
+      if (oi === q.a) l.classList.add('correct');
+      else if (oi === v) l.classList.add('wrong');
+    });
+    const exp = document.getElementById(`exp-${qi}`);
+    exp.classList.remove('hidden');
+    exp.innerHTML = `<strong>${v === q.a ? '✅ صحيح!' : '❌ غير صحيح'}</strong> — ${q.exp}`;
+    if (v === q.a) correct++;
+  });
+  const score = Math.round((correct / currentSubject.qcm.length) * 20 * 10) / 10;
+  if (stats.best[currentSubject.id] === undefined || score > stats.best[currentSubject.id]) {
+    stats.best[currentSubject.id] = score;
+    localStorage.setItem('bem_stats', JSON.stringify(stats));
+  }
+  xp += correct * 10;
+  localStorage.setItem('bem_xp', String(xp));
+  document.getElementById('xp-badge').textContent = `✨ ${xp} XP`;
+  document.getElementById('qcm-result').innerHTML = `
+    <div class="score-banner">
+      <div>نتيجتك يا هاجر ✨</div>
+      <div class="big-score">${score} / 20</div>
+      <div>(${correct} من ${currentSubject.qcm.length} إجابات صحيحة)</div>
+    </div>
+  `;
+}
+
+function renderCase() {
+  const c = currentSubject.cases[caseIdx];
+  const isForeign = currentSubject.lang !== 'ar';
+  let solHtml = c.sol.replace(/\n/g,'<br/>');
+  if (isForeign && !showTranslation) solHtml = solHtml.split(/<br\/?>\s*الترجمة:/)[0];
+  document.getElementById('tab-content-cases').innerHTML = `
+    <div class="card">
+      <div class="toolbar">
+        <strong>${c.title}</strong>
+        <button class="btn small secondary" onclick="caseIdx=(caseIdx+1)%currentSubject.cases.length;renderCase();">وضعية أخرى 🎲</button>
+      </div>
+      <p dir="${isForeign ? 'ltr' : 'rtl'}">${c.text}</p>
+      ${(isForeign && showTranslation && c.textAr) ? `<div class="tr-box" dir="rtl">🇸🇦 ${c.textAr}</div>` : ''}
+      <textarea id="case-input" placeholder="اكتبي محاولتك هنا أولاً (5 أحرف على الأقل) لفتح الحل النموذجي..."></textarea>
+      <button class="btn" onclick="unlockCase()">تأكيد المحاولة وفتح الحل 🔓</button>
+      <div id="case-sol" class="solution-box hidden" dir="${isForeign ? 'ltr' : 'rtl'}"><strong>الحل النموذجي:</strong><br/>${solHtml}</div>
+    </div>
+  `;
+}
+function unlockCase() {
+  if (document.getElementById('case-input').value.trim().length < 5) { alert('اكتبي محاولة قصيرة أولاً!'); return; }
+  document.getElementById('case-sol').classList.remove('hidden');
+  stats.casesSolved = (stats.casesSolved || 0) + 1;
+  localStorage.setItem('bem_stats', JSON.stringify(stats));
+}
+
+function renderEssay() {
+  const e = currentSubject.essays[essayIdx];
+  const isForeign = currentSubject.lang !== 'ar';
+  document.getElementById('tab-content-essays').innerHTML = `
+    <div class="card">
+      <div class="toolbar">
+        <strong>سؤال مقالي</strong>
+        <button class="btn small secondary" onclick="essayIdx=(essayIdx+1)%currentSubject.essays.length;renderEssay();">سؤال آخر 🎲</button>
+      </div>
+      <p style="font-weight:800;" dir="${isForeign ? 'ltr' : 'rtl'}">${e.q}</p>
+      ${(isForeign && showTranslation && e.qAr) ? `<div class="tr-box" dir="rtl">🇸🇦 ${e.qAr}</div>` : ''}
+      <textarea id="essay-input" placeholder="اكتبي إجابتك هنا للتصحيح..."></textarea>
+      <button class="btn" onclick="unlockEssay()">تأكيد وتصحيح الإجابة ✅</button>
+      <div id="essay-eval" class="explain-box hidden"></div>
+      <div id="essay-sol" class="solution-box hidden"><strong>الإجابة النموذجية:</strong><br/>${e.sol}</div>
+    </div>
+  `;
+}
+function unlockEssay() {
+  const val = document.getElementById('essay-input').value.trim();
+  if (val.length < 4) { alert('اكتبي محاولة قصيرة أولاً!'); return; }
+  const e = currentSubject.essays[essayIdx];
+  const words = val.toLowerCase().split(/[\s,.;:()]+/).filter(w => w.length >= 3);
+  const solWords = e.sol.toLowerCase().split(/[\s,.;:()]+/).filter(w => w.length >= 3);
+  const matched = [...new Set(words.filter(w => solWords.includes(w)))];
+  const ev = document.getElementById('essay-eval');
+  ev.classList.remove('hidden');
+  ev.innerHTML = matched.length ? `<strong>📊 تقييم سريع:</strong> أحسنتِ يا هاجر! ذكرتِ كلمات مفتاحية صحيحة: <b>${matched.slice(0,5).join('، ')}</b>.` : `<strong>📊 تقييم سريع:</strong> محاولة طيبة، قارني إجابتك مع الحل النموذجي أدناه.`;
+  document.getElementById('essay-sol').classList.remove('hidden');
+}
+
+function renderCard() {
+  const c = currentSubject.cards[fcIdx];
+  const isForeign = currentSubject.lang !== 'ar';
+  document.getElementById('tab-content-cards').innerHTML = `
+    <div class="card">
+      <div class="fc-stage">
+        <div style="font-weight:800;color:var(--accent);">البطاقة ${fcIdx + 1} من ${currentSubject.cards.length}</div>
+        <div class="fc-big" id="fc-big" onclick="this.classList.toggle('flipped')">
+          <div class="fc-big-inner">
+            <div class="fc-big-face fc-big-front"><h3>${c.f}</h3><small style="opacity:.8;margin-top:8px;">اضغطي لقلب البطاقة ✨</small></div>
+            <div class="fc-big-face fc-big-back"><div dir="${isForeign ? 'ltr' : 'rtl'}">${c.b}</div>${(isForeign && showTranslation && c.bs) ? `<small style="margin-top:8px;color:var(--text-muted);" dir="rtl">${c.bs}</small>` : ''}</div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="btn secondary" onclick="fcIdx=(fcIdx-1+currentSubject.cards.length)%currentSubject.cards.length;renderCard();">→ السابقة</button>
+          <button class="btn" onclick="fcIdx=(fcIdx+1)%currentSubject.cards.length;renderCard();">التالية ←</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ================= GLOBAL CONTROLS =================
+function toggleTranslation() {
+  showTranslation = !showTranslation;
+  document.getElementById('btn-tr').textContent = showTranslation ? 'ترجمة FR/EN: مفعّلة' : 'ترجمة FR/EN: مطفأة';
+  if (currentSubject) switchTab(currentTab);
+}
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  document.getElementById('btn-dark').textContent = document.body.classList.contains('dark') ? '☀️ نهاري' : '🌙 ليلي';
+}
+
+// ================= BEM AVERAGE CALCULATOR =================
+function openCalcModal() {
+  document.getElementById('calc-grid').innerHTML = SUBJECTS.map(s => `
+    <div class="calc-row">
+      <span>${s.icon} ${s.title} (${s.coef})</span>
+      <input type="number" min="0" max="20" step="0.5" id="calc-${s.id}" placeholder="/20" />
+    </div>
+  `).join('');
+  document.getElementById('calc-result').textContent = '';
+  document.getElementById('calc-modal').classList.remove('hidden');
+}
+function closeCalcModal() { document.getElementById('calc-modal').classList.add('hidden'); }
+function calculateBem() {
+  let sum = 0, totalCoef = 0;
+  SUBJECTS.forEach(s => {
+    const v = parseFloat(document.getElementById('calc-' + s.id).value);
+    if (!isNaN(v)) { sum += v * s.coef; totalCoef += s.coef; }
+  });
+  if (!totalCoef) { document.getElementById('calc-result').textContent = 'أدخلي علامة واحدة على الأقل'; return; }
+  const avg = (sum / totalCoef).toFixed(2);
+  document.getElementById('calc-result').textContent = `معدلك التقديري: ${avg} / 20 ${avg >= 10 ? '🎉 ناجحة بإذن الله!' : '💪 زيدي شوية مراجعة!'}`;
+}
+
+// ================= MUSIC & YOUTUBE SHUFFLE =================
+let audioCtx = null, lofiTimer = null, isLofi = false;
+let ytPlaylist = JSON.parse(localStorage.getItem('bem_yt_list') || '["jfKfPfyJRdk","5qap5aO4i9A"]');
+
+function toggleMusicPanel() {
+  document.getElementById('music-panel').classList.toggle('hidden');
+}
+function toggleLofi() {
+  const btn = document.getElementById('btn-lofi');
+  if (isLofi) {
+    clearInterval(lofiTimer);
+    if (audioCtx) audioCtx.close();
+    audioCtx = null; isLofi = false;
+    btn.textContent = '🎧 موسيقى هادئة (Lo-Fi)';
+    return;
+  }
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [261.63, 293.66, 329.63, 392.00, 440.00];
+  const play = () => {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = notes[Math.floor(Math.random()*notes.length)];
+    g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.8);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.0);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 3.1);
+  };
+  play(); lofiTimer = setInterval(play, 2600); isLofi = true;
+  btn.textContent = '⏸️ إيقاف Lo-Fi';
+}
+function extractYtId(url) {
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function addYoutubeLink() {
+  const url = document.getElementById('yt-input').value.trim();
+  const id = extractYtId(url);
+  if (!id) { alert('يرجى إدخال رابط فيديو يوتيوب صحيح.'); return; }
+  if (!ytPlaylist.includes(id)) {
+    ytPlaylist.push(id);
+    localStorage.setItem('bem_yt_list', JSON.stringify(ytPlaylist));
+  }
+  document.getElementById('yt-input').value = '';
+  playYt(id);
+}
+function shuffleYoutube() {
+  if (!ytPlaylist.length) return;
+  const id = ytPlaylist[Math.floor(Math.random() * ytPlaylist.length)];
+  playYt(id);
+}
+function playYt(id) {
+  document.getElementById('yt-player-wrap').innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
+
+renderHome();
+</script>
+
+<script data-goatcounter="https://minvinaxx.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
